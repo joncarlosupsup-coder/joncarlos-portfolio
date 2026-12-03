@@ -13,26 +13,7 @@ import {
   AddressBook,
   Globe,
   AppWindow,
-  SealCheck,
 } from '@/components/slab'
-import { gymFunnel, bookingFunnel, websiteFunnel, type Funnel } from '@/data/funnels'
-import { aiStack, type StackNode } from '@/data/ai-stack'
-import { profile } from '@/data/profile'
-
-/**
- * Home's showcase: one card per rail view, each an index of what that view
- * holds, each built from content the portfolio already ships. Every card is
- * a link. Nothing here invents a fact - the funnels, the tools, the clients
- * and the credentials are the same records the views render in full.
- *
- * Motion is transform-only on a clipped inner track, so a card never adds
- * height and Home stays a single viewport.
- */
-
-const thumbSrc = (f: Funnel) =>
-  `/home/${f.dir ?? 'funnels'}-${f.file.replace('.html', '.jpeg')}`
-
-const PROJECT_SHOTS = [gymFunnel[0], bookingFunnel[0], websiteFunnel[0], gymFunnel[1]].filter(Boolean)
 
 const OFFERS = [
   { Icon: FunnelSimple, title: 'Creative Strategy', note: 'Research · hooks · briefs · testing' },
@@ -42,35 +23,19 @@ const OFFERS = [
   { Icon: AppWindow, title: 'Creative Analysis', note: 'CTR · hooks · CPA · ROAS' },
 ] as const
 
-const CLIENTS = [
-  { name: 'Client Name 1', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag', logo: '/placeholders/logo.svg' },
-  { name: 'Client Name 2', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag', logo: '/placeholders/logo.svg' },
-  { name: 'Client Name 3', role: 'PLACEHOLDER - your role for them', work: 'Tag · Tag · Tag' },
+const AI_TOOLS = ['Veo / Flow', 'Kling', 'Higgsfield', 'HeyGen', 'ElevenLabs', 'CapCut', 'Premiere']
+
+const WORK = [
+  { name: 'Australian DTC', role: 'Meta Ads + Creative Strategy', work: '3.10x avg · 8.74x peak ROAS' },
+  { name: 'F&B Performance', role: 'Paid Growth + Creative', work: '$877 → $13,930 · 15.9x ROAS' },
+  { name: 'Automotive', role: 'Lead Generation', work: '1,371 conversations · 35 sold' },
 ]
 
-// Three photos of you, fanned. Small copies are fine - the fan shows them under 100px.
-const PHOTOS = [profile.avatarSrc, '/avatar.svg?2', '/avatar.svg?3']
-
-/** The AI systems as a flat list: every leaf of the Projects tree, in order. */
-const leaves = (n: StackNode): StackNode[] =>
-  n.children?.length ? n.children.flatMap(leaves) : [n]
-const AI_BUILDS = leaves(aiStack)
-
-function CardHead({
-  Icon,
-  title,
-  desc,
-}: {
-  Icon: typeof FolderOpen
-  title: string
-  desc: string
-}) {
+function CardHead({ Icon, title, desc }: { Icon: typeof FolderOpen; title: string; desc: string }) {
   return (
     <header className="bento__head">
       <span className="bento__label">
-        <span className="bento__icon">
-          <Icon size={20} weight="fill" aria-hidden="true" />
-        </span>
+        <span className="bento__icon"><Icon size={20} weight="fill" aria-hidden="true" /></span>
         <h3 className="bento__title">{title}</h3>
       </span>
       <p className="bento__desc">{desc}</p>
@@ -80,50 +45,35 @@ function CardHead({
 }
 
 export default function HomeBento() {
-  const half = Math.ceil(AI_BUILDS.length / 2)
-  const toolRows = [AI_BUILDS.slice(0, half), AI_BUILDS.slice(half)]
-
   return (
     <nav className="bento" aria-label="Explore the portfolio">
-      {/* Projects: the funnel thumbnails drift upward on a looped track. */}
       <Link to="/projects" className="bento__card bento__card--projects">
         <CardHead Icon={FolderOpen} title="Case Studies" desc="Campaigns, creative systems, and measurable growth results." />
-        <div className="bento__media bento__reel" aria-hidden="true">
-          <div className="bento__reel-track">
-            {[...PROJECT_SHOTS, ...PROJECT_SHOTS].map((f, i) => (
-              <span key={i} className="bento__shot">
-                <img src={thumbSrc(f)} alt="" loading="lazy" decoding="async" />
-              </span>
-            ))}
-          </div>
+        <div className="bento__media bento__doc" aria-hidden="true">
+          <span className="bento__doc-eyebrow">Featured performance</span>
+          <span className="bento__doc-title">15.9x ROAS</span>
+          <span className="bento__doc-flow"><i className="is-on">8.74x</i><i>35 sold</i><i>1,371 convos</i></span>
         </div>
       </Link>
 
-      {/* About: a fanned stack of photos. */}
       <Link to="/about" className="bento__card bento__card--about">
         <CardHead Icon={User} title="About" desc="The creative + performance background behind the work." />
-        <div className="bento__media bento__fan" aria-hidden="true">
-          {PHOTOS.map((src, i) => (
-            <span key={src} className="bento__photo" style={{ ['--i' as string]: i }}>
-              <img src={src} alt="" loading="lazy" decoding="async" />
-            </span>
-          ))}
+        <div className="bento__media bento__doc" aria-hidden="true">
+          <span className="bento__doc-eyebrow">Positioning</span>
+          <span className="bento__doc-title">Creative × Performance</span>
+          <span className="bento__doc-line" />
+          <span className="bento__doc-line bento__doc-line--short" />
         </div>
       </Link>
 
-      {/* AI builds: the systems from the Projects tree, two chip rows
-          scrolling against each other. */}
-      <Link to="/projects" className="bento__card bento__card--ai">
+      <Link to="/showcase" className="bento__card bento__card--ai">
         <CardHead Icon={Robot} title="AI Creative Lab" desc="AI-assisted ads, product visuals, UGC, and production workflows." />
         <div className="bento__media bento__chips" aria-hidden="true">
-          {toolRows.map((row, r) => (
+          {[0, 1].map((r) => (
             <div key={r} className="bento__chip-row" data-dir={r ? 'right' : 'left'}>
               <div className="bento__chip-track">
-                {[...row, ...row].map((n, i) => (
-                  <span key={`${n.id}-${i}`} className="bento__chip" data-status={n.status}>
-                    <n.Icon size={15} weight="duotone" />
-                    {n.name}
-                  </span>
+                {[...AI_TOOLS.slice(r ? 3 : 0, r ? undefined : 4), ...AI_TOOLS.slice(r ? 3 : 0, r ? undefined : 4)].map((name, i) => (
+                  <span key={`${name}-${i}`} className="bento__chip">{name}</span>
                 ))}
               </div>
             </div>
@@ -131,56 +81,37 @@ export default function HomeBento() {
         </div>
       </Link>
 
-      {/* Credentials: the badge that matters, on its plate. */}
-      <Link to="/about" className="bento__card bento__card--creds">
-        <CardHead Icon={Medal} title="Results" desc="Selected performance outcomes across DTC, lead gen, and ecommerce." />
+      <Link to="/projects" className="bento__card bento__card--creds">
+        <CardHead Icon={Medal} title="Results" desc="Selected outcomes across ecommerce, lead gen, and creative testing." />
         <div className="bento__media bento__badge" aria-hidden="true">
-          <span className="bento__badge-ring">
-            <img src="/placeholders/badge.svg" alt="" width={72} height={72} />
-          </span>
-          <span className="bento__badge-tag">
-            <SealCheck size={14} weight="fill" />
-            Performance Proof
-          </span>
+          <span className="bento__badge-ring"><strong style={{ fontSize: 18 }}>15.9x</strong></span>
+          <span className="bento__badge-tag">Peak campaign ROAS</span>
         </div>
       </Link>
 
-      {/* Services: the five offers as a compact index. */}
       <Link to="/services" className="bento__card bento__card--services">
         <CardHead Icon={Stack} title="Capabilities" desc="Creative strategy, Meta Ads, AI production, and content systems." />
         <ul className="bento__media bento__offers" role="list">
           {OFFERS.map(({ Icon, title, note }, i) => (
             <li key={title} className="bento__offer" style={{ '--i': i } as React.CSSProperties}>
-              <span className="bento__offer-tile">
-                <Icon size={15} weight="duotone" aria-hidden="true" />
-              </span>
+              <span className="bento__offer-tile"><Icon size={15} weight="duotone" /></span>
               <span className="bento__offer-text">
                 <span className="bento__offer-title">{title}</span>
                 <span className="bento__offer-note">{note}</span>
               </span>
-              <span className="bento__offer-num" aria-hidden="true">
-                0{i + 1}
-              </span>
+              <span className="bento__offer-num">0{i + 1}</span>
             </li>
           ))}
         </ul>
       </Link>
 
-      {/* Testimonials: client cards drifting up a clipped column. */}
       <Link to="/testimonials" className="bento__card bento__card--quotes">
-        <CardHead Icon={Quotes} title="Client Work" desc="Selected collaborations, feedback, and proof of execution." />
+        <CardHead Icon={Quotes} title="Client Work" desc="Selected engagements and the outcomes tied to them." />
         <div className="bento__media bento__reviews" aria-hidden="true">
           <div className="bento__reviews-track">
-            {[...CLIENTS, ...CLIENTS].map((c, i) => (
+            {[...WORK, ...WORK].map((c, i) => (
               <span key={i} className="bento__review">
-                <span className="bento__review-top">
-                  {c.logo ? (
-                    <img src={c.logo} alt="" width={18} height={18} />
-                  ) : (
-                    <Quotes size={14} weight="fill" />
-                  )}
-                  <b>{c.name}</b>
-                </span>
+                <span className="bento__review-top"><Quotes size={14} weight="fill" /><b>{c.name}</b></span>
                 <span className="bento__review-role">{c.role}</span>
                 <span className="bento__review-work">{c.work}</span>
               </span>
