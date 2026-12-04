@@ -1,30 +1,24 @@
 export type QA = { q: string; a: string }
 
-/**
- * The questions people ask before they email. One list, used by the FAQ
- * accordion on the Contact view (and the legacy long-scroll FAQ section).
- * Five questions, two or three sentences each: the accordion sits in a
- * fixed panel and more than that pushes the email row off the plate.
- */
 export const FAQS: QA[] = [
   {
-    q: 'What do you do?',
-    a: 'PLACEHOLDER - tell me what to put here: the kinds of work you take on, and who it is usually for.',
+    q: 'What kind of work do you take on?',
+    a: 'Creative strategy, Meta Ads, AI-assisted ad production, direct-response creative, and content systems. The exact mix depends on where the bottleneck is.',
   },
   {
-    q: 'How fast can you start?',
-    a: 'PLACEHOLDER - tell me what to put here: your usual lead time for small fixes vs. larger projects, and your working hours.',
+    q: 'Do you only work on paid ads?',
+    a: 'No. Paid media is a major part of my background, but I also work on organic content systems, short-form creative, repurposing, and performance-led content strategy.',
   },
   {
-    q: 'How much do you charge?',
-    a: 'PLACEHOLDER - tell me what to put here: how you price (hourly, per project, retainer) and how a quote is put together.',
+    q: 'What AI tools do you use?',
+    a: 'My current workflow includes tools such as Google Flow / Veo, Kling, Higgsfield, HeyGen, ElevenLabs, ChatGPT, CapCut, Premiere, and Canva. I use them as production tools, not as a substitute for strategy.',
   },
   {
     q: 'Where are you based?',
-    a: 'PLACEHOLDER - tell me what to put here: your location or timezone, and which client timezones you overlap with.',
+    a: 'I’m based in the Philippines (GMT+8) and work remotely with local and international teams.',
   },
   {
-    q: 'What happens after I write?',
-    a: 'PLACEHOLDER - tell me what to put here: how fast you reply and what the next step looks like.',
+    q: 'What is the easiest way to start?',
+    a: 'Send the role, product, current bottleneck, or a reference you want me to look at. I can usually tell quickly which part of my work is most relevant.',
   },
 ]
